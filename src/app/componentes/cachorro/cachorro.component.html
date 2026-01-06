@@ -1,0 +1,107 @@
+<br>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header" style="background-color: rgb(255, 216, 250);">
+                    <div class="row" style="display: flex; justify-content: center;">
+                        <div class="col-align-self-start" style="flex: 1; text-align: center;">
+                            <h2>Lista: Cachorros para Adoção</h2>
+                        </div>
+                        <div class="col align-self-end" style="flex: 0; text-align: right;">
+                            <button class="btn btn-primary mb-4" (click)="telaAdd()" style="background-color: rgb(84, 173, 0);">
+                                <i class="bi bi-plus-circle-fill" *ngIf="!add"></i>
+                                <i class="bi bi-dash-circle-fill" *ngIf="add"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="card" *ngIf="add">
+                        <div class="card-header" style="background-color: rgb(215, 145, 255);">
+                            <h4>Adicionar:</h4>
+                        </div>
+                        <div class="card-body">
+
+                            <form (ngSubmit)="addCachorro()">
+                                <label class="form-label">Raça</label>
+                                <input class="form-control" type="text" name="raca" [(ngModel)]="cachorro.raca">
+                                <div *ngIf="!cachorro.raca" class="text-danger">
+                                    O campo "Raça" é obrigatório.
+                                </div>
+
+
+                                <label class="form-label">Nome</label>
+                                <input class="form-control" type="text" name="nome" [(ngModel)]="cachorro.nome">
+                                <div *ngIf="!cachorro.nome" class="text-danger">
+                                    O campo "Nome" é obrigatório.
+                                </div>
+
+                                <label class="form-label">Genero</label>
+                                <input class="form-control" type="text" name="genero" [(ngModel)]="cachorro.genero">
+                                <div *ngIf="!cachorro.genero" class="text-danger">
+                                    O campo "Genero" é obrigatório.
+                                </div>
+
+                                <label class="form-label">Cor</label>
+                                <input class="form-control" type="text" name="cor" [(ngModel)]="cachorro.cor">
+                                <div *ngIf="!cachorro.cor" class="text-danger">
+                                    O campo "Cor" é obrigatório.
+                                </div>
+
+                                <label class="form-label">Idade</label>
+                                <input class="form-control" type="number" name="idade" [(ngModel)]="cachorro.idade">
+
+                                <label class="form-label">Vacinado</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="vacinado" [(ngModel)]="cachorro.vacinado" value="Sim" id="sim">
+                                    <label class="form-check-label" for="sim">Sim</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="vacinado" [(ngModel)]="cachorro.vacinado" value="Não" id="nao">
+                                    <label class="form-check-label" for="nao">Não</label>
+                                </div>
+                                <!-- <input class="form-control" type="text" name="idade" [(ngModel)]="cachorro.vacinado">-->
+                                <div *ngIf="!cachorro.vacinado" class="text-danger">
+                                    O campo "Vacinado" é obrigatório.
+                                </div>
+
+                                <br>
+
+                                <button type="submit" class="btn btn-primary">Adicionar Cachorro</button>
+
+                            </form>
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Raça</th>
+                                <th scope="col">Nome</th>
+                                <th scope="col">Genero</th>
+                                <th scope="col">Cor</th>
+                                <th scope="col">Idade</th>
+                                <th scope="col">Vacinado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let cachorro of listaDeCachorro">
+                                <td>{{cachorro.raca}}</td>
+                                <td>{{cachorro.nome}}</td>
+                                <td>{{cachorro.genero}}</td>
+                                <td>{{cachorro.cor}}</td>
+                                <td>{{cachorro.idade}}</td>
+                                <td>{{cachorro.vacinado}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br>
